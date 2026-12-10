@@ -1,0 +1,56 @@
+# Crêpe Battle : fichiers à ne jamais versionner.
+# Les technos de chaque brique ne sont pas encore choisies (ADR en cours) :
+# ce fichier couvre donc les stacks les plus probables. Complète-le dans ta PR
+# si ta brique génère d'autres fichiers.
+
+# --- Secrets et configuration locale ---
+.env
+.env.*
+!.env.example
+
+# --- Node.js (frontend, chatbot, mcp-server, api…) ---
+node_modules/
+dist/
+build/
+coverage/
+.next/
+.vite/
+.turbo/
+.cache/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# --- JVM (Java / Kotlin) ---
+target/
+.gradle/
+*.class
+
+# --- Bases de données locales ---
+*.sqlite
+*.sqlite3
+*.db
+
+# --- OS et éditeurs ---
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+*.swp
+*~
+
+# --- Logs ---
+*.log
+logs/
