@@ -1,0 +1,115 @@
+name: "🐞 Bug de composant"
+description: "Une brique ne se comporte pas comme prévu, fonctionnellement ou techniquement."
+title: "[Bug] "
+labels: ["type:bug"]
+projects: ["nzuguem/5"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Quand utiliser ce formulaire ?
+        Le problème se reproduit sur **une seule brique** : contre le mock, ou en la testant seule.
+        S'il n'apparaît **que quand deux briques réelles se parlent**, utilise plutôt le formulaire **🔌 Bug d'intégration**.
+
+        ## Après avoir créé ce bug
+        - Ajoute le label de la **team responsable** du composant (`team:frontend`, `team:ai` ou `team:backend`).
+        - Si le bug vient d'une tâche déjà fermée, indique-la dans « Issue liée » ci-dessous.
+
+  - type: dropdown
+    id: composant
+    attributes:
+      label: "Composant concerné"
+      options:
+        - "SPA : vues métier"
+        - "SPA : widget chatbot"
+        - "Backend chatbot (agent)"
+        - "Serveur MCP"
+        - "API GraphQL"
+        - "Base de données"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: nature
+    attributes:
+      label: "Nature du bug"
+      options:
+        - "Fonctionnel : ne respecte pas le besoin ou les critères d'acceptation"
+        - "Technique : crash, erreur, lenteur, build, sécurité…"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: gravite
+    attributes:
+      label: "Gravité"
+      options:
+        - "Bloquant : empêche d'avancer"
+        - "Majeur : fonctionnalité dégradée"
+        - "Mineur : gêne ou défaut cosmétique"
+    validations:
+      required: true
+
+  - type: input
+    id: issue-liee
+    attributes:
+      label: "Issue liée"
+      description: "La tâche dont un critère d'acceptation n'est pas respecté (si elle existe)."
+      placeholder: "#41"
+
+  - type: textarea
+    id: attendu
+    attributes:
+      label: "Comportement attendu"
+      description: "Ce qui devrait se passer. Cite ta référence : critère d'acceptation, `contracts/schema.graphql`, ADR…"
+      placeholder: "Critère de #41 : impossible d'envoyer la commande sans prénom."
+    validations:
+      required: true
+
+  - type: textarea
+    id: observe
+    attributes:
+      label: "Comportement observé"
+      description: "Ce qui se passe réellement."
+      placeholder: "La commande part avec un prénom vide et l'API renvoie une erreur VALIDATION non affichée."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduire
+    attributes:
+      label: "Étapes pour reproduire"
+      placeholder: |
+        1. Lancer la SPA contre le mock
+        2. Ajouter PLAT_01 au panier chez Ty Billig
+        3. Laisser le prénom vide et cliquer sur « Commander »
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: environnement
+    attributes:
+      label: "Environnement"
+      description: "Où as-tu observé le bug ? (plusieurs choix possibles)"
+      options:
+        - label: "Contre le mock GraphQL"
+        - label: "Contre l'API réelle"
+        - label: "En local (sans Docker)"
+        - label: "Via docker compose"
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs ou stack trace"
+      description: "Colle les logs utiles. Pas besoin de backticks, c'est formaté automatiquement."
+      render: shell
+
+  - type: checkboxes
+    id: verifications
+    attributes:
+      label: "Vérifications"
+      options:
+        - label: "J'ai vérifié que ce bug n'a pas déjà été signalé."
+          required: true
+        - label: "J'ai reproduit le bug au moins deux fois."
+          required: true
