@@ -14,7 +14,7 @@ L'interface web de Crêpe Battle, en deux parties :
 | Flèche de l'architecture | Contrat à respecter |
 | --- | --- |
 | Vues métier → API GraphQL | `contracts/schema.graphql` ([#5](https://github.com/nzuguem/crepe-battle/issues/5)) |
-| Widget chatbot → Backend chatbot (REST / SSE) | `contracts/chatbot-api.md` ([#17](https://github.com/nzuguem/crepe-battle/issues/17)) |
+| Widget chatbot → Backend chatbot (REST + SSE ou WebSocket) | `contracts/chatbot-api.md` ([#17](https://github.com/nzuguem/crepe-battle/issues/17)) |
 
 Pendant le développement, les vues métier appellent le **mock GraphQL** ([#8](https://github.com/nzuguem/crepe-battle/issues/8)) au lieu de l'API réelle.
 

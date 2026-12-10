@@ -45,7 +45,7 @@ flowchart LR
   user --> vues
   user --> widget
   vues -- "GraphQL" --> api
-  widget -- "REST / SSE" --> chatbot
+  widget -- "REST + SSE ou WebSocket" --> chatbot
   chatbot -- "appel LLM" --> llm
   chatbot -- "MCP Streamable HTTP" --> mcp
   claude -- "MCP Streamable HTTP" --> mcp
@@ -60,7 +60,7 @@ Les flèches de ce schéma sont aussi celles du formulaire **🔌 Bug d'intégra
 | Flèche | Contrat (dans `contracts/`) |
 | --- | --- |
 | Vues métier → API GraphQL | `schema.graphql` ([#5](https://github.com/nzuguem/crepe-battle/issues/5)) |
-| Widget chatbot → Backend chatbot | `chatbot-api.md`, en REST + SSE ([#17](https://github.com/nzuguem/crepe-battle/issues/17)) |
+| Widget chatbot → Backend chatbot | `chatbot-api.md` ([#17](https://github.com/nzuguem/crepe-battle/issues/17)) : REST + SSE ou WebSocket, le contrat tranche |
 | Backend chatbot → Serveur MCP | `mcp-tools.md` ([#18](https://github.com/nzuguem/crepe-battle/issues/18)), transport **MCP Streamable HTTP** |
 | Claude Desktop → Serveur MCP | `mcp-tools.md` ([#18](https://github.com/nzuguem/crepe-battle/issues/18)), transport **MCP Streamable HTTP** |
 | Serveur MCP → API GraphQL | `schema.graphql` ([#5](https://github.com/nzuguem/crepe-battle/issues/5)) |

@@ -4,13 +4,13 @@
 
 ## Rôle
 
-Le backend qui répond au widget chatbot. Il reçoit le message de l'utilisateur, fait raisonner le **LLM**, appelle les **tools MCP** dont il a besoin et renvoie la réponse en streaming (SSE). Avant tout tool d'écriture (commander, marquer prête, fermer), il demande une **confirmation** à l'utilisateur.
+Le backend qui répond au widget chatbot. Il reçoit le message de l'utilisateur, fait raisonner le **LLM**, appelle les **tools MCP** dont il a besoin et renvoie la réponse en streaming (SSE ou WebSocket : le choix se fait dans le contrat [#17](https://github.com/nzuguem/crepe-battle/issues/17)). Avant tout tool d'écriture (commander, marquer prête, fermer), il demande une **confirmation** à l'utilisateur.
 
 ## Avec qui il parle
 
 | Flèche de l'architecture | Contrat à respecter |
 | --- | --- |
-| Widget chatbot → Backend chatbot (REST / SSE) | `contracts/chatbot-api.md` ([#17](https://github.com/nzuguem/crepe-battle/issues/17)) |
+| Widget chatbot → Backend chatbot (REST + SSE ou WebSocket) | `contracts/chatbot-api.md` ([#17](https://github.com/nzuguem/crepe-battle/issues/17)) |
 | Backend chatbot → Serveur MCP (**MCP Streamable HTTP**) | `contracts/mcp-tools.md` ([#18](https://github.com/nzuguem/crepe-battle/issues/18)) |
 | Backend chatbot → LLM | ADR [#15](https://github.com/nzuguem/crepe-battle/issues/15) |
 
