@@ -1,0 +1,8 @@
+# Dockerignore propre à mock/Dockerfile (contexte = racine du dépôt).
+# Liste blanche : seuls le mock et le contrat GraphQL partent dans le contexte.
+*
+!mock/
+!contracts/schema.graphql
+mock/node_modules
+mock/*.test.ts
+mock/Dockerfile*

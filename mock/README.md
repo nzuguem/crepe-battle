@@ -42,6 +42,19 @@ npm start
 
 </details>
 
+<details>
+<summary>Avec Docker</summary>
+
+Depuis la racine du dépôt (le build a besoin de `contracts/schema.graphql`) :
+
+```bash
+docker compose up mock
+```
+
+L'image est décrite dans [`Dockerfile`](Dockerfile) et le service dans le [`compose.yml`](../compose.yml) racine. Arrête-le avec `Ctrl + C` ou `docker compose down`.
+
+</details>
+
 Le port par défaut est `4000`. Pour en changer : `PORT=4001 mise //mock:start` (pense alors à adapter `GRAPHQL_URL`).
 
 ## 🧪 Utiliser le mock
