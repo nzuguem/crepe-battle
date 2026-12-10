@@ -1,0 +1,14 @@
+# Crêpe Battle : toutes les briques en local.
+#   docker compose up        → tout démarrer
+#   docker compose up mock   → seulement le mock GraphQL
+
+services:
+  mock:
+    build:
+      context: .
+      dockerfile: mock/Dockerfile
+    # Petit init en PID 1 : relaie SIGTERM à Node, donc arrêt immédiat.
+    init: true
+    ports:
+      # Même port que GRAPHQL_URL (mise.toml) : http://localhost:4000/graphql
+      - "4000:4000"

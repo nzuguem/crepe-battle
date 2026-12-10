@@ -135,6 +135,12 @@ Le **mock GraphQL** est déjà disponible ([`mock/README.md`](mock/README.md)) :
 mise //mock:start
 ```
 
+Ou avec Docker, via le [`compose.yml`](compose.yml) racine :
+
+```bash
+docker compose up mock
+```
+
 Les autres commandes de lancement arrivent avec le milestone [👋 Fondations](https://github.com/nzuguem/crepe-battle/issues/19). Chaque team les documente dans le README de sa brique :
 
 - [`frontend/README.md`](frontend/README.md)
