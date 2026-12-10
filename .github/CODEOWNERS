@@ -1,0 +1,6 @@
+# Relecteurs demandés automatiquement sur chaque PR.
+# Doc : https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Contrats entre teams : review obligatoire (voir contracts/README.md).
+# Le reste (un dossier = une team, membres des 3 teams sur contracts/) est complété par #6.
+/contracts/ @nzuguem

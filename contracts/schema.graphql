@@ -1,0 +1,215 @@
+# ------------------------------------
+# 1. ÉNUMÉRATIONS (Enums)
+# ------------------------------------
+
+"""
+Catégorie d'un plat : une crêpe est sucrée, une galette est salée
+"""
+enum Categorie {
+    SUCRE
+    SALE
+}
+
+"""
+Allergènes à déclaration obligatoire (liste non exhaustive)
+"""
+enum Allergene {
+    GLUTEN
+    LAIT
+    OEUF
+    FRUITS_A_COQUE
+    ARACHIDE
+    SOJA
+}
+
+"""
+Cycle de vie d'une commande
+"""
+enum StatutCommande {
+    EN_PREPARATION
+    PRETE
+    SERVIE
+}
+
+# ------------------------------------
+# 2. TYPES D'OBJETS (Object Types)
+# ------------------------------------
+
+"""
+Un food truck participant à la Crêpe Battle
+"""
+type FoodTruck {
+    """Identifiant unique du food truck"""
+    id: ID!
+
+    """Nom du food truck (obligatoire)"""
+    nom: String!
+
+    """Emplacement sur le port (ex. "Quai A3"), null s'il n'est pas encore attribué"""
+    emplacement: String
+
+    """true si le food truck accepte des commandes"""
+    ouvert: Boolean!
+
+    """Plats proposés à la carte (liste vide si la carte n'est pas encore publiée)"""
+    plats: [Plat!]!
+
+    """
+    Commandes reçues par ce food truck.
+    Argument optionnel : ne garder que les commandes d'un statut donné.
+    """
+    commandes(statut: StatutCommande): [Commande!]!
+}
+
+"""
+Un plat proposé par un food truck
+"""
+type Plat {
+    """Identifiant unique du plat"""
+    id: ID!
+
+    """Nom du plat (obligatoire)"""
+    nom: String!
+
+    """
+    Prix en centimes d'euro (ex. 450 pour 4,50 €).
+    Int plutôt que Float : un Float ne représente pas exactement 0,10 ou 0,20,
+    et les erreurs d'arrondi s'accumulent sur un total.
+    """
+    prixCentimes: Int!
+
+    """Sucré (crêpe) ou salé (galette)"""
+    categorie: Categorie!
+
+    """
+    Allergènes présents dans le plat.
+    Liste vide = le plat ne contient AUCUN allergène déclaré.
+    Jamais null : un plat dont les allergènes sont inconnus ne peut pas être servi.
+    """
+    allergenes: [Allergene!]!
+
+    """Note moyenne du public, de 0 à 5. null tant que le plat n'a pas été noté."""
+    noteMoyenne: Float
+
+    """Food truck qui propose ce plat"""
+    foodTruck: FoodTruck!
+}
+
+"""
+Une ligne de commande : un plat et sa quantité
+"""
+type LigneCommande {
+    """Plat commandé"""
+    plat: Plat!
+
+    """Nombre d'exemplaires commandés (au moins 1)"""
+    quantite: Int!
+
+    """prixCentimes du plat × quantite"""
+    sousTotalCentimes: Int!
+}
+
+"""
+Une commande passée par un festivalier
+"""
+type Commande {
+    """Identifiant unique de la commande"""
+    id: ID!
+
+    """Prénom du client, crié au comptoir (obligatoire)"""
+    prenomClient: String!
+
+    """Statut actuel de la commande"""
+    statut: StatutCommande!
+
+    """Plats commandés, avec leur quantité"""
+    lignes: [LigneCommande!]!
+
+    """Montant total en centimes d'euro"""
+    totalCentimes: Int!
+
+    """Food truck qui prépare la commande"""
+    foodTruck: FoodTruck!
+}
+
+# ------------------------------------
+# 3. INPUT TYPES (pour les Mutations)
+# ------------------------------------
+
+"""
+Un plat à commander, avec sa quantité
+"""
+input LigneCommandeInput {
+    """Identifiant du plat"""
+    platId: ID!
+
+    """Quantité souhaitée (1 par défaut)"""
+    quantite: Int! = 1
+}
+
+"""
+Données nécessaires pour passer une commande
+"""
+input PasserCommandeInput {
+    """Food truck auprès duquel la commande est passée"""
+    foodTruckId: ID!
+
+    """Prénom du client"""
+    prenomClient: String!
+
+    """Plats commandés (au moins un)"""
+    lignes: [LigneCommandeInput!]!
+}
+
+# ------------------------------------
+# 4. TYPE RACINE : QUERY
+# ------------------------------------
+
+"""
+Point d'entrée pour toutes les opérations de lecture
+"""
+type Query {
+    """
+    Récupère un food truck par son nom (les noms sont uniques sur le festival)
+    """
+    foodTruck(nom: String!): FoodTruck
+
+    """
+    Liste les plats de tous les food trucks.
+    - categorie : ne garder que les plats sucrés ou salés
+    - sansAllergenes : exclure les plats qui contiennent au moins un de ces allergènes
+    """
+    plats(categorie: Categorie, sansAllergenes: [Allergene!]): [Plat!]!
+
+    """
+    Récupère le détail d'une commande par son identifiant
+    """
+    commande(id: ID!): Commande
+}
+
+# ------------------------------------
+# 5. TYPE RACINE : MUTATION
+# ------------------------------------
+
+"""
+Point d'entrée pour toutes les opérations de modification
+"""
+type Mutation {
+    """
+    Passe une commande auprès d'un food truck.
+    La commande est créée au statut EN_PREPARATION.
+    """
+    passerCommande(input: PasserCommandeInput!): Commande!
+
+    """
+    Passe une commande au statut PRETE et la retourne
+    """
+    marquerCommandePrete(id: ID!): Commande!
+
+    """
+    Ferme un food truck (ouvert = false) et le retourne.
+    Retourner le FoodTruck plutôt qu'un Boolean permet au client de lire,
+    dans la même réponse, les commandes encore en préparation à annuler.
+    """
+    fermerFoodTruck(id: ID!): FoodTruck!
+}
