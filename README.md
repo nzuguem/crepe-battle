@@ -65,7 +65,7 @@ Les flèches de ce schéma sont aussi celles du formulaire **🔌 Bug d'intégra
 | Claude Desktop → Serveur MCP | `mcp-tools.md` ([#18](https://github.com/nzuguem/crepe-battle/issues/18)), transport **MCP Streamable HTTP** |
 | Serveur MCP → API GraphQL | `schema.graphql` ([#5](https://github.com/nzuguem/crepe-battle/issues/5)) |
 
-Le **mock GraphQL** ([#8](https://github.com/nzuguem/crepe-battle/issues/8)) respecte `contracts/schema.graphql`. Grâce à lui, le Frontend et le serveur MCP avancent sans attendre l'API réelle. On le remplace par l'API pendant l'Intégration.
+Le **mock GraphQL** ([`mock/`](mock/), [#8](https://github.com/nzuguem/crepe-battle/issues/8)) respecte `contracts/schema.graphql`. Grâce à lui, le Frontend et le serveur MCP avancent sans attendre l'API réelle. On le remplace par l'API pendant l'Intégration.
 
 ## 🗂️ Où se trouve quoi
 
@@ -75,6 +75,7 @@ Le **mock GraphQL** ([#8](https://github.com/nzuguem/crepe-battle/issues/8)) res
 | [`chatbot/`](chatbot/) | Backend chatbot : agent LLM + client MCP | AI | `team:ai` |
 | [`mcp-server/`](mcp-server/) | Serveur MCP : tools → GraphQL, en Streamable HTTP | AI | `team:ai` |
 | [`api/`](api/) | API GraphQL + base de données | Backend | `team:backend` |
+| [`mock/`](mock/) | Mock de l'API GraphQL, en attendant l'API réelle | Ops | `ops` |
 | [`contracts/`](contracts/) | Contrats entre teams : schéma GraphQL, API du chatbot, catalogue des tools MCP | les 3 teams | `contrat` |
 | [`docs/adr/`](docs/adr/) | Décisions d'architecture (ADR) | chaque team | `type:adr` |
 | [`.github/`](.github/) | Templates d'issue et de PR, puis CI et CODEOWNERS | Ops | `ops` |
@@ -85,9 +86,11 @@ crepe-battle/
 ├── chatbot/       💬  backend de l'agent
 ├── mcp-server/    🧰  serveur MCP (Streamable HTTP)
 ├── api/           🗄️  API GraphQL + base de données
+├── mock/          🎭  mock de l'API GraphQL (données de démo)
 ├── contracts/     🤝  contrats entre teams : source de vérité
 ├── docs/adr/      📐  décisions d'architecture
-└── .github/       ⚙️  templates, CI
+├── .github/       ⚙️  templates, CI
+└── mise.toml      🔧  outils (Node…) et tasks de chaque brique
 ```
 
 Chaque brique a son propre `README.md` : rôle, contrats à respecter, technologies et commande de lancement.
@@ -120,7 +123,19 @@ Un problème ? Utilise les [formulaires d'issue](https://github.com/nzuguem/crep
 
 ## 🚀 Démarrer une brique
 
-Les commandes de lancement arrivent avec le milestone [👋 Fondations](https://github.com/nzuguem/crepe-battle/issues/19). Chaque team les documente dans le README de sa brique :
+Les outils (Node…) et les commandes de lancement passent par [mise](https://mise.jdx.dev/getting-started.html) : le [`mise.toml`](mise.toml) racine fixe les versions, et chaque brique déclare ses tasks dans son propre `mise.toml`. Depuis la racine :
+
+```bash
+mise tasks --all
+```
+
+Le **mock GraphQL** est déjà disponible ([`mock/README.md`](mock/README.md)) :
+
+```bash
+mise //mock:start
+```
+
+Les autres commandes de lancement arrivent avec le milestone [👋 Fondations](https://github.com/nzuguem/crepe-battle/issues/19). Chaque team les documente dans le README de sa brique :
 
 - [`frontend/README.md`](frontend/README.md)
 - [`chatbot/README.md`](chatbot/README.md)

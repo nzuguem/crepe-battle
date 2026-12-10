@@ -1,0 +1,23 @@
+{
+  "name": "crepe-battle-mock",
+  "private": true,
+  "description": "Mock de l'API GraphQL Crêpe Battle : voir README.md",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node server.ts",
+    "dev": "node --watch server.ts",
+    "test": "node --test app.test.ts",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "graphql": "^17.1.0",
+    "graphql-yoga": "^6.2.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.5",
+    "typescript": "^7.0.2"
+  }
+}

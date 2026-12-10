@@ -1,0 +1,120 @@
+# Les 9 opérations de démonstration de l'énoncé Crêpe Battle.
+# Dans GraphiQL : choisis une opération avec le bouton ▶ (ou Ctrl/Cmd + Entrée).
+# Les mutations modifient les données en mémoire ; redémarre le mock pour repartir de zéro.
+
+# --- Parcours 1 · Découvrir la carte ---
+
+# Query 1 : nom et emplacement de Ty Billig
+query Query1_TyBillig {
+    foodTruck(nom: "Ty Billig") {
+        nom
+        emplacement
+    }
+}
+
+# Query 2 : plats salés (nom, prix)
+query Query2_PlatsSales {
+    plats(categorie: SALE) {
+        nom
+        prixCentimes
+    }
+}
+
+# Query 4 : plats sans gluten, avec le nom et l'emplacement de leur food truck
+query Query4_PlatsSansGluten {
+    plats(sansAllergenes: [GLUTEN]) {
+        nom
+        foodTruck {
+            nom
+            emplacement
+        }
+    }
+}
+
+# Query 5 : les plats de Gwiniz Du Express avec leur note, et ses commandes en préparation
+query Query5_GwinizDuExpress {
+    foodTruck(nom: "Gwiniz Du Express") {
+        nom
+        plats {
+            nom
+            noteMoyenne
+        }
+        commandes(statut: EN_PREPARATION) {
+            id
+            prenomClient
+        }
+    }
+}
+
+# --- Parcours 2 · Commander et suivre ---
+
+# Mutation 1 : Maël commande 2 × PLAT_01 et 1 × PLAT_07 chez FT_01
+mutation Mutation1_MaelCommande {
+    passerCommande(
+        input: {
+            foodTruckId: "FT_01"
+            prenomClient: "Maël"
+            lignes: [{ platId: "PLAT_01", quantite: 2 }, { platId: "PLAT_07", quantite: 1 }]
+        }
+    ) {
+        id
+        statut
+        totalCentimes
+    }
+}
+
+# Query 3 : détail de la commande CMD_042
+query Query3_DetailCommande {
+    commande(id: "CMD_042") {
+        id
+        prenomClient
+        statut
+        foodTruck {
+            nom
+        }
+        lignes {
+            plat {
+                nom
+            }
+            quantite
+        }
+    }
+}
+
+# Query 6 : ticket de caisse de CMD_042 (quantités, sous-totaux, total)
+query Query6_Ticket {
+    commande(id: "CMD_042") {
+        id
+        lignes {
+            quantite
+            plat {
+                nom
+                prixCentimes
+            }
+            sousTotalCentimes
+        }
+        totalCentimes
+    }
+}
+
+# --- Parcours 3 · Gérer le comptoir ---
+
+# Mutation 2 : la commande CMD_042 est prête
+mutation Mutation2_CommandePrete {
+    marquerCommandePrete(id: "CMD_042") {
+        id
+        statut
+    }
+}
+
+# Mutation 3 : Ty Billig (FT_01) ferme → les clients à prévenir
+mutation Mutation3_FermerTyBillig {
+    fermerFoodTruck(id: "FT_01") {
+        nom
+        ouvert
+        commandes(statut: EN_PREPARATION) {
+            id
+            prenomClient
+        }
+    }
+}

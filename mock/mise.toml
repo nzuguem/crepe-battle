@@ -1,0 +1,5 @@
+# Tasks du mock GraphQL. Depuis la racine : mise //mock:start
+
+[tasks.start]
+description = "Lancer le mock GraphQL sur http://localhost:4000/graphql"
+run = ["npm install --no-audit --no-fund", "npm start"]

@@ -20,7 +20,7 @@ Les fichiers sans lien n'existent pas encore : ils arrivent avec leur issue.
 L'API est construite **schema-first** à partir de ce fichier :
 
 - l'API réelle le **charge** directement, sans le copier ([#27](https://github.com/nzuguem/crepe-battle/issues/27)) ;
-- le mock GraphQL le sert pendant le développement ([#8](https://github.com/nzuguem/crepe-battle/issues/8)) ;
+- le [mock GraphQL](../mock/) le sert pendant le développement ([#8](https://github.com/nzuguem/crepe-battle/issues/8)) ;
 - la CI vérifiera que le schéma exposé par l'API est **identique** à ce fichier ([#81](https://github.com/nzuguem/crepe-battle/issues/81)).
 
 Il décrit les 6 opérations de l'énoncé : les queries `foodTruck`, `plats` et `commande`, et les mutations `passerCommande`, `marquerCommandePrete` et `fermerFoodTruck`. Les montants sont en **centimes** (`Int`), jamais en `Float`.

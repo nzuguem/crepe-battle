@@ -7,3 +7,6 @@
 
 # Config du dépôt (CODEOWNERS, templates, workflows) : review obligatoire.
 /.github/ @nzuguem
+
+# Mock GraphQL (Ops) : voir mock/README.md.
+/mock/ @nzuguem
