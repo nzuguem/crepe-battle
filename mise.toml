@@ -1,0 +1,17 @@
+# Outils et tasks de Crêpe Battle, gérés par mise : https://mise.jdx.dev
+# Installer les outils : mise install
+# Lister les tasks     : mise tasks --all
+
+# Chaque brique garde ses tasks dans son propre mise.toml,
+# et on les lance depuis la racine avec : mise //<brique>:<task>
+monorepo_root = true
+
+[monorepo]
+config_roots = ["mock"]
+
+[tools]
+node = "24"
+
+[env]
+# URL GraphQL utilisée par le Frontend et le serveur MCP : le mock, en attendant l'API réelle.
+GRAPHQL_URL = "http://localhost:4000/graphql"

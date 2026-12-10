@@ -1,0 +1,16 @@
+{
+  // Vérification des types seulement (npm run typecheck) :
+  // Node exécute les .ts directement, il n'y a rien à compiler.
+  "compilerOptions": {
+    "target": "esnext",
+    "module": "nodenext",
+    "types": ["node"],
+    "strict": true,
+    "noEmit": true,
+    // TypeScript que Node sait exécuter tel quel (type stripping)
+    "allowImportingTsExtensions": true,
+    "erasableSyntaxOnly": true,
+    "verbatimModuleSyntax": true,
+    "skipLibCheck": true
+  }
+}
