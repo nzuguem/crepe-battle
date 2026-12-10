@@ -108,7 +108,7 @@ Chaque brique a son propre `README.md` : rôle, contrats à respecter, technolog
 
 1. **Prends une sub-issue** dans le milestone en cours et **assigne-toi**. Une sub-issue = un seul dev.
 2. **Crée une branche** depuis l'issue (*Development → Create a branch*).
-3. **Ouvre une PR** vers `main` : le [template](.github/pull_request_template.md) te guide, et `Closes #…` ferme l'issue au merge.
+3. **Ouvre une PR** vers `develop` : le [template](.github/pull_request_template.md) te guide, et `Closes #…` ferme l'issue au merge.
 4. **Fais relire** ta PR par un membre de ta team.
 5. **Tu touches à `contracts/` ?** Ajoute le label `contrat` et demande la review des teams concernées : c'est l'interface dont dépendent les autres.
 
