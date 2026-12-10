@@ -4,3 +4,6 @@
 # Contrats entre teams : review obligatoire (voir contracts/README.md).
 # Le reste (un dossier = une team, membres des 3 teams sur contracts/) est complété par #6.
 /contracts/ @nzuguem
+
+# Config du dépôt (CODEOWNERS, templates, workflows) : review obligatoire.
+/.github/ @nzuguem
