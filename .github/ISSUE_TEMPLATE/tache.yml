@@ -1,0 +1,96 @@
+name: "✅ Tâche"
+description: "Une tâche de développement réalisable par une personne en 2 jours maximum."
+title: "[Team] "
+labels: ["type:task"]
+projects: ["nzuguem/5"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Avant de créer une tâche
+        - Une tâche = **une seule personne** et **2 jours maximum**. Plus gros ? Découpe-la en plusieurs tâches.
+        - Remplace `[Team]` dans le titre par ta team : `[Frontend]`, `[AI]`, `[Backend]` ou `[Transverse]`.
+        - Ajoute le label de ta team (`team:frontend`, `team:ai`, `team:backend` ou `team:transverse`).
+        - L'enseignant fixe le **milestone** et la **priorité**.
+
+  - type: dropdown
+    id: team
+    attributes:
+      label: "Team"
+      options:
+        - "Frontend"
+        - "AI"
+        - "Backend"
+        - "Transverse"
+    validations:
+      required: true
+
+  - type: input
+    id: parente
+    attributes:
+      label: "Issue parente"
+      description: "La fonctionnalité dont cette tâche fait partie. Pense à ajouter ensuite la tâche en sub-issue de cette parente."
+      placeholder: "#40"
+
+  - type: textarea
+    id: objectif
+    attributes:
+      label: "🎯 Objectif"
+      description: "En une phrase : ce que cette tâche permet."
+      placeholder: "Afficher la liste des plats filtrable par catégorie."
+    validations:
+      required: true
+
+  - type: textarea
+    id: a-faire
+    attributes:
+      label: "📝 À faire"
+      description: "Les étapes, sous forme de checklist."
+      value: |
+        - [ ]
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: criteres
+    attributes:
+      label: "✅ Critères d'acceptation"
+      description: "Comment sait-on que la tâche est terminée ? Chaque critère doit être vérifiable."
+      value: |
+        - [ ]
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependances
+    attributes:
+      label: "🔗 Dépendances"
+      description: "Les issues à terminer avant de commencer. Déclare-les aussi dans Relationships → Mark as blocked by."
+      placeholder: "Bloquée par #41 — ou « Aucune »"
+
+  - type: dropdown
+    id: taille
+    attributes:
+      label: "Taille"
+      options:
+        - "XS (≤ 2 h)"
+        - "S (≤ 4 h)"
+        - "M (≤ 8 h)"
+        - "L (≤ 16 h)"
+        - "XL (> 16 h) : à découper"
+    validations:
+      required: true
+
+  - type: input
+    id: estimation
+    attributes:
+      label: "Estimation (heures)"
+      placeholder: "4"
+
+  - type: textarea
+    id: ressources
+    attributes:
+      label: "📚 Ressources"
+      description: "Liens utiles : documentation, contrat, ADR…"
+      placeholder: "- contracts/schema.graphql"
