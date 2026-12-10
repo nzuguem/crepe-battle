@@ -1,0 +1,114 @@
+name: "🔌 Bug d'intégration"
+description: "Deux briques réelles ne fonctionnent pas ensemble (écart par rapport au contrat)."
+title: "[Bug intégration] "
+labels: ["type:bug"]
+projects: ["nzuguem/5"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## Quand utiliser ce formulaire ?
+        Le problème apparaît **seulement quand deux briques réelles se parlent** (par exemple, la vue Carte fonctionne contre le mock mais pas contre l'API réelle).
+        Si le problème se reproduit sur **une seule brique** (contre le mock ou isolée), utilise plutôt le formulaire **🐞 Bug de composant**.
+
+        ## Après avoir créé ce bug
+        1. Ajoute-le en **sub-issue** de la tâche d'intégration concernée.
+        2. Marque-le comme **bloquant** cette tâche (*Relationships → Mark as blocking*).
+        3. Ajoute le label de la **team responsable** de la correction (`team:frontend`, `team:ai` ou `team:backend`).
+
+  - type: input
+    id: tache-integration
+    attributes:
+      label: "Tâche d'intégration concernée"
+      description: "Le numéro de la tâche d'intégration pendant laquelle tu as trouvé le bug."
+      placeholder: "#69"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: fleche
+    attributes:
+      label: "Flèche de l'architecture concernée"
+      description: "Entre quelles briques le problème apparaît-il ?"
+      options:
+        - "Vues métier → API GraphQL"
+        - "Serveur MCP → API GraphQL"
+        - "Widget chatbot → Backend chatbot"
+        - "Backend chatbot → Serveur MCP"
+        - "Claude Desktop → Serveur MCP"
+        - "docker compose (démarrage, réseau, configuration)"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: team-responsable
+    attributes:
+      label: "Team responsable de la correction"
+      description: "Si tu hésites, choisis « Je ne sais pas » : l'enseignant tranchera."
+      options:
+        - "Frontend"
+        - "AI"
+        - "Backend"
+        - "Je ne sais pas"
+    validations:
+      required: true
+
+  - type: textarea
+    id: attendu
+    attributes:
+      label: "Comportement attendu"
+      description: |
+        Ce qui devrait se passer **selon le contrat**. Cite la référence :
+        `contracts/schema.graphql`, `contracts/chatbot-api.md`, `contracts/mcp-tools.md` ou `contracts/errors.md`.
+      placeholder: "D'après contracts/schema.graphql, `Commande.totalCentimes` est un Int non nul…"
+    validations:
+      required: true
+
+  - type: textarea
+    id: observe
+    attributes:
+      label: "Comportement observé"
+      description: "Ce qui se passe réellement."
+      placeholder: "L'API renvoie `totalCentimes: null` et la vue affiche « NaN € »."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduire
+    attributes:
+      label: "Étapes pour reproduire"
+      description: "La requête GraphQL envoyée, le message tapé dans le chatbot, la page ouverte…"
+      placeholder: |
+        1. Lancer l'API réelle et la SPA (GRAPHQL_URL=http://localhost:4000/graphql)
+        2. Ouvrir le suivi de la commande CMD_042
+        3. Requête envoyée :
+           query { commande(id: "CMD_042") { totalCentimes } }
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: "Logs ou réponse brute"
+      description: "Colle la réponse HTTP / GraphQL ou les logs utiles. Pas besoin de backticks, c'est formaté automatiquement."
+      render: shell
+
+  - type: dropdown
+    id: contrat
+    attributes:
+      label: "Le contrat est-il en cause ?"
+      options:
+        - "Non : une brique ne respecte pas le contrat"
+        - "Oui : le contrat est flou ou incomplet (ajoute aussi le label `contrat`)"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: verifications
+    attributes:
+      label: "Vérifications"
+      options:
+        - label: "J'ai vérifié que ce bug n'a pas déjà été signalé."
+          required: true
+        - label: "Je l'ajoute en sub-issue de la tâche d'intégration et je le marque comme bloquant."
+          required: true
