@@ -1,12 +1,52 @@
-# Relecteurs demandés automatiquement sur chaque PR.
-# Doc : https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+# ============================================================
+# CODEOWNERS
+# Attribution automatique des demandes de revue de code.
 #
-# Contrats entre teams : review obligatoire (voir contracts/README.md).
-# Le reste (un dossier = une team, membres des 3 teams sur contracts/) est complété par #6.
-/contracts/ @nzuguem
+# Documentation :
+# https://docs.github.com/repositories/managing-your-repositorys-settings-and-features/customizing-your-repository/about-code-owners
+#
+# Important : en cas de correspondance multiple, la dernière
+# règle correspondante prévaut.
+# ============================================================
 
-# Config du dépôt (CODEOWNERS, templates, workflows) : review obligatoire.
-/.github/ @nzuguem
 
-# Mock GraphQL (Ops) : voir mock/README.md.
-/mock/ @nzuguem
+# ------------------------------------------------------------
+# Configuration et gouvernance du dépôt
+# ------------------------------------------------------------
+/.github/                    @nzuguem
+
+
+# ------------------------------------------------------------
+# Fichiers partagés et configuration du projet
+# ------------------------------------------------------------
+/contracts/schema.graphql   @nzuguem
+/.editorconfig              @nzuguem
+/compose.yml                @nzuguem
+/LICENSE                    @nzuguem
+/mise.toml                  @nzuguem
+
+
+# ------------------------------------------------------------
+# Backend
+# ------------------------------------------------------------
+/api/                       @RAHALOmar @nzuguem
+
+
+# ------------------------------------------------------------
+# Frontend
+# ------------------------------------------------------------
+/frontend/                  @fleuris11 @nzuguem
+
+
+# ------------------------------------------------------------
+# Intelligence artificielle et MCP
+# ------------------------------------------------------------
+/chatbot/                   @Isma450 @WPLTC @nzuguem
+/mcp-server/                @Isma450 @WPLTC @nzuguem
+
+
+# ------------------------------------------------------------
+# Mock GraphQL (Ops)
+# Voir mock/README.md
+# ------------------------------------------------------------
+/mock/                      @nzuguem
