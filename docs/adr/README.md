@@ -17,7 +17,7 @@ Un ADR mergé n'est plus modifié. Si la décision change, écris un nouvel ADR 
 
 | N° | Titre | Team | Statut |
 | --- | --- | --- | --- |
-| — | *Aucun ADR pour l'instant* | — | — |
+| [0000](0000-modele.md) | *Titre de la décision* | Ops | Accepté |
 
 ADR attendus pendant le Cadrage : [#11](https://github.com/nzuguem/crepe-battle/issues/11), [#12](https://github.com/nzuguem/crepe-battle/issues/12) (Frontend), [#13](https://github.com/nzuguem/crepe-battle/issues/13), [#14](https://github.com/nzuguem/crepe-battle/issues/14) (Backend), [#15](https://github.com/nzuguem/crepe-battle/issues/15), [#16](https://github.com/nzuguem/crepe-battle/issues/16) (AI).
 
