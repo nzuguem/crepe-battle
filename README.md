@@ -90,6 +90,7 @@ crepe-battle/
 ├── contracts/     🤝  contrats entre teams : source de vérité
 ├── docs/adr/      📐  décisions d'architecture
 ├── .github/       ⚙️  templates, CI
+├── AGENTS.md      🤖  conventions pour les agents de code (+ un par brique)
 └── mise.toml      🔧  outils (Node…) et tasks de chaque brique
 ```
 
@@ -114,6 +115,8 @@ Chaque brique a son propre `README.md` : rôle, contrats à respecter, technolog
 3. **Ouvre une PR** vers `develop` : le [template](.github/pull_request_template.md) te guide, et `Closes #…` ferme l'issue au merge.
 4. **Fais relire** ta PR par un membre de ta team.
 5. **Tu touches à `contracts/` ?** Ajoute le label `contrat` et demande la review des teams concernées : c'est l'interface dont dépendent les autres.
+
+Tu codes avec un agent (Claude Code, GitHub Copilot, Codex) ? Il lit les conventions du dépôt dans [`AGENTS.md`](AGENTS.md), source unique (skills, agents et hooks : [`docs/agents.md`](docs/agents.md)) ; chaque brique a le sien pour ses commandes.
 
 Un problème ? Utilise les [formulaires d'issue](https://github.com/nzuguem/crepe-battle/issues/new/choose) :
 
