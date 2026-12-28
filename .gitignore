@@ -54,3 +54,7 @@ Thumbs.db
 # --- Logs ---
 *.log
 logs/
+
+# --- Agents de code (conf locale / personnelle) ---
+.claude/settings.local.json
+.claude/worktrees/
