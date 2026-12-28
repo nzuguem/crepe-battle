@@ -1,6 +1,6 @@
 # AGENTS.md : Crêpe Battle
 
-Source unique des conventions du dépôt pour les agents de code (Claude Code, GitHub Copilot, Codex). Chaque brique a aussi son `AGENTS.md` (commandes propres). Détails du projet : [`README.md`](README.md).
+Source unique des conventions du dépôt pour les agents de code (Claude Code, GitHub Copilot, Codex). Chaque brique a aussi son `AGENTS.md` (commandes propres). Détails du projet : [`README.md`](README.md). Skills, agents et hooks partagés : [`docs/agents.md`](docs/agents.md).
 
 ## Projet
 

@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "hooks": {
+    "preToolUse": [
+      {
+        "type": "command",
+        "bash": "./.agents/hooks/garde-contrat.sh copilot",
+        "timeoutSec": 15
+      }
+    ],
+    "postToolUse": [
+      {
+        "type": "command",
+        "bash": "./.agents/hooks/verif-mock.sh",
+        "timeoutSec": 120
+      }
+    ]
+  }
+}
